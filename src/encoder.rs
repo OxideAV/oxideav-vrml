@@ -1107,8 +1107,8 @@ impl<'s> Enc<'s> {
                 let keys_for = |n: usize| -> Vec<(f32, usize)> {
                     // (key fraction, source keyframe index)
                     let mut out = Vec::new();
-                    for k in 0..n {
-                        let f = s.keyframes[k] / cycle;
+                    for (k, &time) in s.keyframes[..n].iter().enumerate() {
+                        let f = time / cycle;
                         if step && k > 0 {
                             out.push((f, k - 1));
                         }
